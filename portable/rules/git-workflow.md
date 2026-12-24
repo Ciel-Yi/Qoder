@@ -10,4 +10,4 @@ description: 当任务涉及 git 提交、分支、合并、回滚、push 或改
 - 一个提交只做一件事；信息用 Conventional Commits（`type(scope): 主题`，正文说清改了什么、为什么）。
 - 提交前检查 .gitignore：凭据（.env、*.key、*.pem、token）、缓存、日志、构建产物不得入库，发现被暂存要指出。
 - 不修改 git config。
-- Windows PowerShell 下含中文的提交信息：先写 UTF-8 文件再 `git commit -F 文件`，避免终端编码乱码。
+- Windows PowerShell 下含中文的提交信息：先写 **UTF-8 无 BOM** 文件再 `git commit -F 文件`（PowerShell 5 的 `Set-Content/Out-File -Encoding UTF8` 会带 BOM，使提交信息首字乱码；应改用 `[IO.File]::WriteAllText(path, text, (New-Object System.Text.UTF8Encoding($false)))`）。
