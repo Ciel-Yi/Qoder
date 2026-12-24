@@ -1,0 +1,10 @@
+version: 1
+repowiki:
+  template: architecture
+  notes:
+    - text: "面向新加入的工程师：说明核心模块职责、数据流、外部依赖与关键约定"
+  documents:
+    - title: "系统概览"
+      goal: "说明项目目标、主要模块及其依赖关系"
+    - title: "核心流程"
+      goal: "说明主要业务流程的调用路径与关键约束"
