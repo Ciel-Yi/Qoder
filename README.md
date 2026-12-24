@@ -74,3 +74,13 @@ powershell -ExecutionPolicy Bypass -File scripts\init-project.ps1 -Target "C:\pa
 - 项目里产出的专有内容（L1/L2 已填内容）**不要回写模板**
 - 规则 `trigger` 可用值随 Qoder 版本略有差异（`always_on` / `model_decision` / 手动 / 按文件），导入后可在 Qoder 规则面板确认是否被识别
 - 维护 `scripts/init-project.ps1` 时要保持 **UTF-8 with BOM** 编码（PowerShell 5.1 读无 BOM 的中文脚本会乱码）；占位符用 ASCII（如 `{{PROJECT_NAME}}`）避免编码问题
+
+## 练习与强化闭环（本地练习场）
+
+`qoder-demo/` 这类本地练习场不推远端，只用来跑流程、暴露问题，再把通用收获回灌模板：
+
+1. 把 `portable/` 同步进练习项目 `.qoder/`（规则/命令/技能/提示词），`AGENTS.portable.md` 拼进练习项目 `AGENTS.md`
+2. 按 `/plan` → 写规格 → 实现 → `/verify` → `/commit` → `/review` 完整做一遍
+3. 结束执行 `/retro`：暴露的问题按 L3/L2/L4 定层，**只把通用部分回写 `template-base/portable/`**
+4. 改完 `template-base`：`git push origin main` + `git push gitee main`（双远端同时更新）
+5. 把模板变更同步回练习项目，开启下一轮练习
